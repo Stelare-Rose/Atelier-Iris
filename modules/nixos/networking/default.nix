@@ -10,6 +10,8 @@ in
     })
     (lib.mkIf cfg.enable {
       nixpkgs.config.allowUnfree = true;
+      hardware.bluetooth.enable = true;
+      hardware.bluetooth.powerOnBoot = true;
       services.resolved = {
         enable = true;
         dnssec = "allow-downgrade";
