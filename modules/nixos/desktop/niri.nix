@@ -4,6 +4,8 @@
     environment.systemPackages = with pkgs; [
       wlsunset
       wezterm
+      grim
+      ghostty
       libinput
       wayland-utils
       waybar
@@ -21,6 +23,8 @@
       wl-mirror
       glib
       adw-gtk3
+      cava
+      sqlite
     ];
     programs.dconf.enable = true;
     programs.kdeconnect.enable = true;
@@ -28,6 +32,7 @@
     hardware.i2c.enable = true;                    
     services.udev.packages = [ pkgs.brightnessctl ];
     users.users.Stelare.extraGroups = [ "i2c" "video" ];
+    services.logind.settings.Login.HandlePowerKey = "ignore";
     systemd.user.services.color-scheme = {
       description = "Set light or dark mode by time of day";
       path = [ pkgs.dconf ];

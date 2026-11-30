@@ -76,7 +76,7 @@ recent-windows { off; }
 binds {
   Mod+Shift+Slash { show-hotkey-overlay; }
   
-  Mod+Q hotkey-overlay-title="Open Wezterm" { spawn "wezterm"; }
+  Mod+Q hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
   Mod+Space hotkey-overlay-title="Cycle Rofi" { spawn-sh "qs ipc call launcher toggle"; }
   Ctrl+Space hotkey-overlay-title="Cycle Rofi" { spawn-sh "qs ipc call launcher toggle"; }
   Mod+Ctrl+L hotkey-overlay-title="Lock" { spawn "hyprlock"; }
@@ -150,7 +150,7 @@ binds {
 
   Mod+Shift+V { spawn-sh "qs ipc call launcher toggleClipboard"; }
   
-  Ctrl+Alt+Delete { quit; }
+  Ctrl+Alt+Delete { spawn "qs" "ipc" "call" "power" "toggle"; }
   Print { screenshot-screen; }
   Mod+Print { screenshot; }
   Shift+Print { screenshot-window; }
@@ -165,6 +165,7 @@ binds {
   Mod+Ctrl+MouseForward { move-workspace-to-monitor-right; }
 
   Mod+Shift+M repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
+  XF86PowerOff { spawn "qs" "ipc" "call" "power" "toggle"; }
 }
 
 window-rule {

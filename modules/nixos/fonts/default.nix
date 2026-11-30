@@ -12,6 +12,7 @@ in
       noto-fonts
       cascadia-code
       nunito
+      (pkgs.google-fonts.override { fonts = [ "Fredoka" ]; })
       nerd-fonts.monaspace
       nerd-fonts.monofur
       nerd-fonts.symbols-only
