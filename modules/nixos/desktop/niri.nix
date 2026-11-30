@@ -3,7 +3,6 @@
   config = lib.mkIf (config.modules.desktop.niri.enable && config.modules.desktop.enable) {
     environment.systemPackages = with pkgs; [
       wlsunset
-      wezterm
       grim
       ghostty
       libinput

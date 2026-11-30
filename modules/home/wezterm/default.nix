@@ -6,7 +6,7 @@ in
   {
   options.home.wezterm.enable = lib.mkOption {
     type = lib.types.bool;
-    default = nixcfg.modules.desktop.enable;
+    default = false;
     description = "Enables the home-manager side of wezterm";
   };
   config = lib.mkIf cfg.enable {

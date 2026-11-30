@@ -1,0 +1,23 @@
+background = 403732
+foreground = F0E8DA
+cursor-color = CCA3D6
+cursor-text = 403732
+selection-foreground = F8F4E9
+selection-background = 6B564B
+
+palette = 0=#383029
+palette = 1=#CF8282
+palette = 2=#9CCC96
+palette = 3=#E3CD7F
+palette = 4=#9BB0DE
+palette = 5=#DBB4D3
+palette = 6=#90CDDE
+palette = 7=#DECEC1
+palette = 8=#6B564B
+palette = 9=#CF8282
+palette = 10=#99CFAC
+palette = 11=#D4A266
+palette = 12=#9BB0DE
+palette = 13=#EDB7CA
+palette = 14=#90CDDE
+palette = 15=#F8F4E9

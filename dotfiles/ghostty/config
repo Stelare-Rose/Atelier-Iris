@@ -1,0 +1,27 @@
+# Font
+font-family = "MonaspiceNe Nerd Font Propo"
+font-family = "Symbols Nerd Font"
+font-size = 11
+
+# Cursor
+cursor-style = underline
+cursor-style-blink = false
+
+# Window
+background-opacity = 0.8
+alpha-blending = native
+window-decoration = auto
+window-show-tab-bar = never
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = true
+
+app-notifications = no-config-reload
+working-directory = home
+window-inherit-working-directory = false
+
+theme = light:Milk Tea,dark:Tiramisu
+
+quick-terminal-position = center
+quick-terminal-screen = mouse
+quick-terminal-autohide = true
