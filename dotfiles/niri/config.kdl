@@ -79,7 +79,7 @@ binds {
   Mod+Q hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
   Mod+Space hotkey-overlay-title="Cycle Rofi" { spawn-sh "qs ipc call launcher toggle"; }
   Ctrl+Space hotkey-overlay-title="Cycle Rofi" { spawn-sh "qs ipc call launcher toggle"; }
-  Mod+Ctrl+L hotkey-overlay-title="Lock" { spawn "hyprlock"; }
+  Mod+Ctrl+L hotkey-overlay-title="Lock" { spawn-sh "qs ipc call lock lock"; }
 
   Mod+O repeat=false { toggle-overview; }
 

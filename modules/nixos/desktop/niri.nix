@@ -1,5 +1,8 @@
-{ config, lib, pkgs, ... }:
-{
+{ config, lib, pkgs, ctx, ... }:
+let 
+  inputs = ctx.inputs;
+in
+  {
   config = lib.mkIf (config.modules.desktop.niri.enable && config.modules.desktop.enable) {
     environment.systemPackages = with pkgs; [
       wlsunset
@@ -7,8 +10,6 @@
       ghostty
       libinput
       wayland-utils
-      waybar
-      hyprlock
       wl-clipboard
       cliphist
       wl-clip-persist
@@ -34,23 +35,32 @@
     services.logind.settings.Login.HandlePowerKey = "ignore";
     systemd.user.services.color-scheme = {
       description = "Set light or dark mode by time of day";
-      path = [ pkgs.dconf ];
+      path = [ 
+        pkgs.dconf 
+        inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
       script = ''
-      hour=$(date +%-H)
-      if [ "$hour" -ge 18 ] || [ "$hour" -lt 7 ]; then
-        scheme=prefer-dark
-        theme=adw-gtk3-dark
+    hour=$(date +%-H)
+    if [ "$hour" -ge 18 ] || [ "$hour" -lt 7 ]; then
+      mode=dark
+    else
+      mode=light
+    fi
+
+    if ! qs ipc call theme set "$mode" 2>/dev/null; then
+      # Shell not running yet: write dconf directly; the shell reads it on startup
+      if [ "$mode" = dark ]; then
+        dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
+        dconf write /org/gnome/desktop/interface/gtk-theme "'adw-gtk3-dark'"
       else
-        scheme=prefer-light
-        theme=adw-gtk3
+        dconf write /org/gnome/desktop/interface/color-scheme "'prefer-light'"
+        dconf write /org/gnome/desktop/interface/gtk-theme "'adw-gtk3'"
       fi
-      dconf write /org/gnome/desktop/interface/color-scheme "'$scheme'"
-      dconf write /org/gnome/desktop/interface/gtk-theme "'$theme'"
-      '';
+    fi
+    '';
       serviceConfig.Type = "oneshot";
       wantedBy = [ "graphical-session.target" ];
     };
-
     systemd.user.timers.color-scheme = {
       wantedBy = [ "timers.target" ];
       timerConfig = {
