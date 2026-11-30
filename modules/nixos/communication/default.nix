@@ -7,7 +7,7 @@ in
   options.modules.communication.enable = lib.mkEnableOption "packages often used for communication";
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      vesktop
+      unstable.vesktop
       unstable.zoom-us
       element-desktop
     ];
