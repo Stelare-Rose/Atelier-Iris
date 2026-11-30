@@ -6,7 +6,13 @@
 \usepackage{multicol}
 \usepackage{fvextra}
 \usepackage{framed}
-\renewenvironment{Shaded}{\par\addvspace{0.5em}}{\par\addvspace{0.5em}}
+\makeatletter
+\@ifundefined{Shaded}{}{
+  \let\oldShaded\Shaded
+  \let\endoldShaded\endShaded
+  \renewenvironment{Shaded}{\par\addvspace{0.5em}\oldShaded}{\endoldShaded\par\addvspace{0.5em}}
+}
+\makeatother
 \setlength{\FrameSep}{6pt}
 
 \makeatletter
