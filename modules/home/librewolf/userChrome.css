@@ -190,7 +190,7 @@ sidebar-panel-header {
 
 #main-window,
 #main-window * {
-  font-family: "Nunito", system-ui, sans-serif !important;
+  font-family: "Fredoka", system-ui, sans-serif !important;
 }
 
 #main-window[inFullscreen] #navigator-toolbox {

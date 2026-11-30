@@ -3,10 +3,10 @@
     "atelier-camelia": {
       "flake": false,
       "locked": {
-        "lastModified": 1796060606,
-        "narHash": "sha256-wVhWs9YA5hKeFhj2usoNLIHvkLHD5HZ5CMj2sVrVl0I=",
+        "lastModified": 1796063109,
+        "narHash": "sha256-1ubr0e/6m61IEmBOpXNjIKAr2DKOcXorTYSYPNAFghY=",
         "ref": "refs/heads/main",
-        "rev": "1654b5b0345f088adedab920e5138778bdac9dac",
+        "rev": "dd2c2bf8c0da1e0aac4f4d346055021329c87862",
         "revCount": 21,
         "type": "git",
         "url": "https://git.starrytea.cc/Stelare-Rose/Atelier-Camelia.git"
