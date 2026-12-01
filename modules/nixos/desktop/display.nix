@@ -14,9 +14,18 @@
       })
     ];
 
-    services.displayManager.sddm = {
-      enable = true;
-      theme = "catppuccin-latte-lavender";
+    services.displayManager = {
+      sddm = {
+        enable = true;
+        theme = "catppuccin-latte-lavender";
+      };
+
+      autoLogin = {
+        enable = true;
+        user = "Stelare";
+      };
+      defaultSession = "niri";
     };
+
   };
 }
