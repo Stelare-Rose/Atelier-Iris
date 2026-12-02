@@ -1,6 +1,5 @@
 
 local function setup()
-  vim.notify("smear setup ran")
   local p = require("milktea.palette")()
   require("smear_cursor").setup({
     cursor_color = p.pink,
