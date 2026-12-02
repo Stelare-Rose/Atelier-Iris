@@ -25,3 +25,6 @@ theme = light:Milk Tea,dark:Tiramisu
 quick-terminal-position = center
 quick-terminal-screen = mouse
 quick-terminal-autohide = true
+
+custom-shader = shaders/cursor.glsl
+custom-shader-animation = always
