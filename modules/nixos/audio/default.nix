@@ -27,8 +27,9 @@ in
         extraConfig.pipewire."92-default" = {
           "context.properties" = {
             "default.clock.rate" = 48000;
-            "default.clock.min-quantum" = 1024;
-            "default.clock.max-quantum" = 2048;
+            "default.clock.quantum" = 128;
+            "default.clock.min-quantum" = 128;
+            "default.clock.max-quantum" = 128;
           };
         };
         extraConfig.pipewire."99-record-sink" = {
