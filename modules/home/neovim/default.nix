@@ -39,9 +39,9 @@ in {
         nvim-jdtls
         flutter-tools-nvim
         vimtex
-        coc-vimtex
         cmp-vimtex
         conform-nvim
+        smear-cursor-nvim
       ];
     };
   };
