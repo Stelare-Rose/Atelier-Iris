@@ -10,6 +10,7 @@ cursor-style-blink = false
 # Window
 background-opacity = 0.8
 alpha-blending = native
+window-theme = ghostty
 window-decoration = auto
 window-show-tab-bar = never
 window-padding-x = 0
