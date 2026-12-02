@@ -29,19 +29,6 @@
   breakanywhere=true,
   fontsize=\scriptsize
 }
-\makeatletter
-\@ifundefined{Shaded}{}{
-  \let\oldShaded\Shaded
-  \let\endoldShaded\endShaded
-  \renewenvironment{Shaded}{
-    \vspace{0.5em}
-    \oldShaded
-  }{
-    \endoldShaded
-    \vspace{0.5em}
-  }
-}
-\makeatother
 
 \makeatletter
 \renewcommand\paragraph{%
