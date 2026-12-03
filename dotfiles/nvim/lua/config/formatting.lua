@@ -9,5 +9,11 @@ require("conform").setup({
     markdown = { "prettier" },
     kotlin = { "ktlint" },
   },
+  formatters = {
+    ktlint = {
+      stdin = false,
+      args = { "--format", "--log-level=error", "$FILENAME" },
+    },
+  },
   format_on_save = { timeout_ms = 3000, lsp_format = "fallback" },
 })
