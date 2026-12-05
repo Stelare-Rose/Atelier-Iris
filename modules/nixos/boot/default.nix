@@ -5,12 +5,6 @@ in
   {
   options.modules.boot.enable = lib.mkEnableOption "bootloader (GRUB)";
   config = lib.mkIf cfg.enable {
-    systemd.services.plymouth-quit = {
-      serviceConfig.ExecStart = lib.mkForce "${pkgs.plymouth}/bin/plymouth --wait quit";
-    };
-    systemd.services.plymouth-quit-wait.serviceConfig.ExecStartPre = [
-      "${pkgs.coreutils}/bin/sleep 5"
-    ];
     boot = {
       plymouth = {
         enable = true;
