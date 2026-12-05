@@ -17,11 +17,6 @@ in
         theme = "breeze"; # Placeholder, Custom in Progress
       };
 
-      consoleLogLevel = 3;
-      initrd = {
-        systemd.enable = true;
-        verbose = false;
-      };
       kernelParams = [
         "quiet"
         "splash"

@@ -5,7 +5,7 @@ in
   {
   options.home.rofi.enable = lib.mkOption {
     type = lib.types.bool;
-    default = nixcfg.modules.desktop.enable;
+    default = false;
     description = "Enables rofi";
   };
   config = lib.mkIf cfg.enable {

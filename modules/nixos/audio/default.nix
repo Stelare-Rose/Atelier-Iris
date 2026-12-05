@@ -12,13 +12,11 @@ in
       environment.systemPackages = with pkgs; [
         pavucontrol
       ];
-      nixpkgs.config.pulseaudio = true;
       security.rtkit.enable = true;
       services.pipewire = {
         enable = true;
         audio.enable = true;
         pulse.enable = true;
-        jack.enable = true;
         wireplumber.enable = true;
         alsa = {
           enable = true;

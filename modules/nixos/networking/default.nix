@@ -14,10 +14,12 @@ in
       hardware.bluetooth.powerOnBoot = true;
       services.resolved = {
         enable = true;
-        dnssec = "allow-downgrade";
-        dnsovertls = "opportunistic"; 
-        fallbackDns = [ "1.0.0.1" ];
-        domains = [ "~." ];
+        settings.Resolve = {
+          DNSSEC = "allow-downgrade";
+          DNSOverTLS = "opportunistic";
+          FallbackDNS = [ "1.0.0.1" ];
+          Domains = [ "~." ];
+        };
       };
 
       networking = {

@@ -11,6 +11,7 @@ in
   };
   config = lib.mkIf cfg.enable {
     home.pointerCursor = {
+      enable = true;
       package = inputs.cursor.packages.${pkgs.stdenv.hostPlatform.system}.default;
       name = "StarryCursor";
       size = 24;
