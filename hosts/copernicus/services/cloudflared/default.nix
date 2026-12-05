@@ -7,6 +7,7 @@ let
   };
 in
   {
+  systemd.network.wait-online.enable = true;
   services.cloudflared = {
     enable = true;
     tunnels = {
