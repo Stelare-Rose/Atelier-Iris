@@ -10,8 +10,6 @@ cursor-style-blink = false
 shell-integration-features = no-cursor
 
 # Window
-background-opacity = 0.8
-alpha-blending = native
 window-theme = ghostty
 window-decoration = auto
 window-show-tab-bar = never
@@ -30,4 +28,5 @@ quick-terminal-screen = mouse
 quick-terminal-autohide = true
 
 custom-shader = shaders/cursor.glsl
-custom-shader-animation = always
+custom-shader = shaders/sparkle.glsl
+custom-shader-animation = true
