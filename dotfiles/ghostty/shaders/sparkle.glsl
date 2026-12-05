@@ -28,6 +28,12 @@ const float GLOW_STRENGTH = 0.4;  // halo around text
 const float TINT_STRENGTH = 0.000;  // faint rosy wash on the background
 const float STAR_STRENGTH = 0.9;   // overall star brightness
 const float STAR_DRIFT    = 0.004; // 0.0 = perfectly still sky
+const float SHOOT_PERIOD   = 12.0; // seconds per "chance" of a meteor
+const float SHOOT_CHANCE   = 0.5;  // 0.5 → on average one every ~24 s
+const float SHOOT_DURATION = 1.3;  // seconds each meteor is visible
+const float SHOOT_STRENGTH = 1.0;  // brightness
+const float AURORA_STRENGTH = 0.03;  // how visible the ribbons are
+const float AURORA_SPEED    = 0.02;  // lower = slower drift
 
 float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 
@@ -82,6 +88,106 @@ vec4 starLayer(vec2 fragCoord, float cellPx, float density, float seed, float li
   return vec4(color, intensity);
 }
 
+float hash12(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float vnoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i);
+    float b = hash12(i + vec2(1.0, 0.0));
+    float c = hash12(i + vec2(0.0, 1.0));
+    float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm(vec2 p) {
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 4; i++) {
+        v += a * vnoise(p);
+        p = p * 2.03 + 17.1;
+        a *= 0.5;
+    }
+    return v;
+}
+
+// smooth loop through Pink → Lilac → Sky → Lavender
+vec3 auroraColor(float x) {
+    vec3 c[4] = vec3[4](ACCENTS[11], ACCENTS[10], ACCENTS[5], ACCENTS[9]);
+    x = fract(x) * 4.0;
+    int i = int(x);
+    return mix(c[i], c[(i + 1) % 4], smoothstep(0.0, 1.0, fract(x)));
+}
+
+// returns vec4(color, intensity)
+vec4 aurora(vec2 uv, float t) {
+    float px = uv.x * iResolution.x / iResolution.y;
+
+    // slow large-scale warping so the ribbons bend and wander
+    float w = fbm(vec2(px * 1.5 + t, t * 0.5));
+    float band = uv.y * 2.5 + (w - 0.5) * 1.6 + sin(px * 1.3 + t * 1.7) * 0.25;
+
+    // soft ribbons with gaps between them
+    float r = 0.5 + 0.5 * sin(band * 3.14159);
+    r = r * r * r;
+
+    // faint vertical curtain streaks
+    float streak = 0.6 + 0.4 * fbm(vec2(px * 8.0 + t * 2.0, band * 0.5));
+
+    vec3 col = auroraColor(band * 0.25 + px * 0.08 + t * 0.3);
+    return vec4(col, r * streak);
+}
+
+// returns vec4(color, intensity) for the meteor in this time slot, if any
+vec4 shootingStar(vec2 fragCoord, float slot, float light) {
+    vec2 h  = hash22(vec2(slot, 3.7));
+    vec2 h2 = hash22(vec2(slot, 9.1));
+    vec2 h3 = hash22(vec2(slot, 21.3));
+
+    if (h.x > SHOOT_CHANCE) return vec4(0.0);
+
+    // start somewhere in the slot so it always finishes before the next one
+    float start = slot * SHOOT_PERIOD + h.y * (SHOOT_PERIOD - SHOOT_DURATION);
+    float age = (iTime - start) / SHOOT_DURATION;
+    if (age < 0.0 || age > 1.0) return vec4(0.0);
+
+    vec2 res = iResolution.xy;
+
+    // begins in the upper part of the screen, heads down-left or down-right
+    vec2 startPos = vec2(mix(0.1, 0.9, h2.x), mix(0.55, 0.95, h2.y)) * res;
+    float ang = radians(mix(200.0, 235.0, h3.x));
+    vec2 dir = vec2(cos(ang), sin(ang));
+    if (h3.y > 0.5) dir.x = -dir.x;
+
+    float travel = length(res) * mix(0.25, 0.45, fract(h2.x * 5.3));
+
+    // ease-out: fast at first, slowing slightly
+    float p = 1.0 - (1.0 - age) * (1.0 - age);
+    vec2 head = startPos + dir * travel * p;
+
+    vec2 rel = fragCoord - head;
+    float along  = -dot(rel, dir);                            // distance behind head
+    float across = abs(dot(rel, vec2(-dir.y, dir.x)));        // distance from the line
+
+    float tailLen = travel * 0.35;
+    float t = clamp(along / tailLen, 0.0, 1.0);
+    float width = mix(1.2, 0.3, t);                           // tail thins out
+    float trail = exp(-across * across / (width * width))
+                * (1.0 - t) * (1.0 - t)
+                * step(0.0, along) * step(along, tailLen);
+
+    float headGlow = exp(-dot(rel, rel) / 4.0);
+
+    float fade = sin(age * 3.14159);                          // fade in and out
+    float intensity = (trail * 0.8 + headGlow) * fade;
+
+    int idx = min(int(fract(h3.y * 7.0) * 12.0), 11);
+    vec3 c = ACCENTS[idx];
+    c = mix(mix(c, vec3(1.0), 0.3), mix(c, TEXT_COL, 0.4), light);
+
+    return vec4(c, intensity);
+}
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   vec2 uv = fragCoord / iResolution.xy;
   vec4 term = texture(iChannel0, uv);
@@ -128,6 +234,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   col = blendFx(col, tintCol, TINT_STRENGTH * bgmask, light);
   col = blendFx(col, tintCol, glowAmt * GLOW_STRENGTH, light);
 
+  vec4 meteor = shootingStar(fragCoord, floor(iTime / SHOOT_PERIOD), light);
+  float meteorA = meteor.a * SHOOT_STRENGTH * bgmask;
+  col = blendFx(col, meteor.rgb, meteorA, light);
+  vec4 au = aurora(uv, iTime * AURORA_SPEED);
+  col = blendFx(col, au.rgb, au.a * AURORA_STRENGTH * bgmask, light);
   // ---- starfield: three depths, many tiny stars ----
   vec4 s1 = starLayer(fragCoord, 34.0, 0.35, 0.0,  light);
   vec4 s2 = starLayer(fragCoord, 55.0, 0.30, 7.0,  light);
@@ -138,6 +249,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     / max(s1.a + s2.a + s3.a, 1e-4);
   col = blendFx(col, starC, starA, light);
 
-  float alpha = max(term.a, clamp(starA, 0.0, 1.0) * 0.8);
+  float alpha = max(term.a, clamp(max(starA, meteorA), 0.0, 1.0) * 0.8);
   fragColor = vec4(clamp(col, 0.0, 1.0), alpha);
 }

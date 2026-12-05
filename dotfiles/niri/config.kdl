@@ -52,6 +52,7 @@ input {
   }
 }
 layout {
+  always-center-single-column
   gaps 4
   preset-column-widths {
     proportion 0.5
@@ -59,10 +60,10 @@ layout {
   }
   default-column-width { proportion 1.0; };
   focus-ring {
-    on
+    off
     width 2
-    active-color "#DBB4D3"
-    inactive-color "#9BB0DE"
+    active-color "#DBB4D380"
+    inactive-color "#9BB0DE80"
     urgent-color "#CF8282"
   }
   tab-indicator {
@@ -72,7 +73,6 @@ layout {
     position "left"
     place-within-column
   }
-  
 }
 recent-windows { off; }
 binds {

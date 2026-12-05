@@ -13,9 +13,9 @@ shell-integration-features = no-cursor
 window-theme = ghostty
 window-decoration = auto
 window-show-tab-bar = never
-window-padding-x = 0
-window-padding-y = 0
 window-padding-balance = true
+window-padding-x = 10
+window-padding-y = 10
 
 app-notifications = no-config-reload
 working-directory = home

@@ -2,7 +2,7 @@ local CAP_L, CAP_R = "\u{e0b6}", "\u{e0b4}"
 
 local function setup()
   local p = require("milktea.palette")()  
-  local bar = p.tea
+  local bar = "NONE"
 
   local function hl(fg, bg, gui) return { fg = fg, bg = bg, gui = gui } end
 
@@ -54,7 +54,7 @@ local function setup()
     },
     sections = {
       lualine_a = pill(mode_bg, p.foam, { { "mode", fmt = string.lower } }, "bold"),
-      lualine_b = pill(p.orange, p.cream, { { "hostname" } }),
+      lualine_b = pill(p.orange, p.cream, { { "hostname" }, { "lsp_status" } }),
       lualine_c = pill(p.lemon or p.orange, p.cream, {
         { noice_search.get, cond = noice_search.has },
       }),
@@ -67,12 +67,15 @@ local function setup()
           symbols = { error = "\u{f057} ", warn = "\u{f071} ", info = "\u{f05a} ", hint = "\u{f0eb} " },
         },
       }, "bold"),
-      lualine_y = pill(p.grape, p.cream, { { "filetype", colored = false } }),
+      lualine_y = pill(p.grape, p.cream, { { "location" }, { "progress" } }),
       lualine_z = pill(p.lilac, p.foam, {
         { "filename", symbols = { modified = " ●", readonly = " \u{f023}", unnamed = "[no name]" } },
       }, "bold"),
     },
   })
+  for _, group in ipairs({ "StatusLine", "StatusLineNC" }) do
+    vim.api.nvim_set_hl(0, group, { fg = "NONE", bg = "NONE" })
+  end
 end
 
 setup()
