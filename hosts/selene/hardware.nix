@@ -20,43 +20,50 @@
 	};
   
   fileSystems."/boot/efi" =
-  { device = "/dev/disk/by-uuid/20D7-A103";
-    fsType = "vfat";
-    options = [ "fmask=0077" "dmask=0077" ];
+    { device = "/dev/disk/by-uuid/20D7-A103";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
+  fileSystems."/data" = {
+    device = "/dev/sda1";
+    fsType = "ntfs";
+    noCheck = true;
+    options = [ "nofail" "x-systemd.automount" ];
   };
-	fileSystems."/data" = 
-	{
-		device = "/dev/sda1";
-		fsType = "ntfs";
-	};
-	fileSystems."/games" = 
-	{
-		device = "/dev/sda2";
-		fsType = "ntfs";
-	};
-	fileSystems."/projects" = 
-	{
-		device = "/dev/sda3";
-		fsType = "ntfs";
-	};
-	fileSystems."/windows" = 
-	{
-		device = "/dev/nvme0n1p3";
-		fsType = "ntfs";
-	};
-	swapDevices = [
-	{
-		device = "/swapfile";
-		size = 8 * 1024; # 8 gb
-	}
-	];
 
-	# Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-	# (the default) this is the recommended approach. When using systemd-networkd it's
-	# still possible to use this option, but it's recommended to use it in conjunction
-	# with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-	networking.useDHCP = lib.mkDefault true;
-	# networking.interfaces.enp4s0.useDHCP = lib.mkDefault true;
+  fileSystems."/games" = {
+    device = "/dev/sda2";
+    fsType = "ntfs";
+    noCheck = true;
+    options = [ "nofail" "x-systemd.automount" ];
+  };
+
+  fileSystems."/projects" = {
+    device = "/dev/sda3";
+    fsType = "ntfs";
+    noCheck = true;
+    options = [ "nofail" "x-systemd.automount" ];
+  };
+
+  fileSystems."/windows" = {
+    device = "/dev/nvme0n1p3";
+    fsType = "ntfs";
+    noCheck = true;
+    options = [ "nofail" "x-systemd.automount" ];
+  };
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 8 * 1024; # 8 gb
+    }
+  ];
+
+  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+  # (the default) this is the recommended approach. When using systemd-networkd it's
+  # still possible to use this option, but it's recommended to use it in conjunction
+  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+  networking.useDHCP = lib.mkDefault true;
+  # networking.interfaces.enp4s0.useDHCP = lib.mkDefault true;
 
 	nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 	hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

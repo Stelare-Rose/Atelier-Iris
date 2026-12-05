@@ -38,6 +38,7 @@ in
     capabilities = "cap_perfmon+ep";
     source = "${pkgs.intel-gpu-tools}/bin/intel_gpu_top";
   };
+  powerManagement.cpuFreqGovernor = "performance";
 	services.sunshine = {
 		enable = true;
 		autoStart = true;
