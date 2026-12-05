@@ -7,7 +7,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       libreoffice-qt
-      obsidian
+      (pkgs.obsidian.override { electron = pkgs.electron_43-bin; })
       zathura
       presenterm
       pandoc
