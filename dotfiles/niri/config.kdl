@@ -150,6 +150,8 @@ binds {
   Mod+Shift+F { fullscreen-window; }
   Mod+M { maximize-column; }
 
+  Mod+V { toggle-window-floating; }
+
   Mod+Shift+V { spawn-sh "qs ipc call launcher toggleClipboard"; }
   
   Ctrl+Alt+Delete { spawn "qs" "ipc" "call" "power" "toggle"; }
