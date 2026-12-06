@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   systemd.services.dontdie = {
-    enable = true;
+    enable = false;
     serviceConfig = { Restart = "always"; RuntimeMaxSec = "1d"; };
     wantedBy = [ "multi-user.target" ];
     script = ''
