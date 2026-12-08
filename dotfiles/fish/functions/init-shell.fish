@@ -9,7 +9,7 @@ function init-shell --description "Generate a flake.nix dev shell with a tmux se
 
     echo '{
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
 
   outputs = { self, nixpkgs }@inputs:
