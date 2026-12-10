@@ -1,4 +1,4 @@
-function init-shell --description "Generate a flake.nix dev shell with a tmux session"
+function init-shell --description "Generate a devenv flake.nix with a tmux session"
     set -l name (basename $PWD)
     set -q argv[1]; and set name $argv[1]
 
@@ -10,11 +10,16 @@ function init-shell --description "Generate a flake.nix dev shell with a tmux se
     echo '{
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    devenv = {
+      url = "github:cachix/devenv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs }@inputs:
+  outputs = { self, nixpkgs, devenv }@inputs:
     let
       system = "x86_64-linux";
+      name = "@NAME@";
 
       pkgs = import inputs.nixpkgs {
         inherit system;
@@ -22,11 +27,25 @@ function init-shell --description "Generate a flake.nix dev shell with a tmux se
       };
     in
     {
-      devShells.${system}.default = pkgs.mkShell rec {
-        name = "@NAME@";
-        packages = with pkgs; [
+      devShells.${system}.default = devenv.lib.mkShell {
+        inherit inputs pkgs;
+        modules = [
+          ({ pkgs, ... }: {
+            packages = [
+              pkgs.tmux
+            ];
+
+            enterShell = \'\'
+              if ! tmux -L ${name} has-session -t ${name} 2>/dev/null; then
+                tmux -L ${name} new-session -d -s ${name}
+                tmux -L ${name} new-window -t ${name} -n services "devenv up"
+                tmux -L ${name} set-window-option -t ${name}:services remain-on-exit on
+                tmux -L ${name} select-window -t ${name}:^
+              fi
+              tmux -L ${name} attach -t ${name}
+            \'\';
+          })
         ];
-        shellHook = "tmux -L ${name} new-session -A -s ${name}";
       };
     };
 }' | string replace -a @NAME@ $name >flake.nix
