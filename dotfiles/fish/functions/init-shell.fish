@@ -31,9 +31,10 @@ function init-shell --description "Generate a devenv flake.nix with a tmux sessi
         inherit inputs pkgs;
         modules = [
           ({ pkgs, ... }: {
-            packages = [
-              pkgs.tmux
+            packages = with pkgs; [
             ];
+            
+            name = name;
 
             enterShell = \'\'
               if ! tmux -L ${name} has-session -t ${name} 2>/dev/null; then
