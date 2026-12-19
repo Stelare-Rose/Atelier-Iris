@@ -36,6 +36,7 @@ in
         enable = true;
         extraCompatPackages = [
           unstable.proton-ge-bin
+          ctx.inputs.proton-cachy.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos
         ] ++ lib.optional cfg.dawn.enable unstable.dwproton-bin;
       };
     })

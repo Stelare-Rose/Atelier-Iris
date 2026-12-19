@@ -5,6 +5,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-release.url = "github:nixos/nixpkgs/release-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    proton-cachy = {
+      url = "github:Zariel/proton-cachy.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -47,6 +51,7 @@
     self, 
     nixpkgs, 
     nixpkgs-unstable, 
+    proton-cachy,
     home-manager, 
     sops-nix,
     horologium, 
@@ -78,6 +83,7 @@
       modules = [
         home-manager.nixosModules.default
         sops-nix.nixosModules.sops
+        inputs.proton-cachy.nixosModules.default
         horologium.nixosModules.default
       ];
 
