@@ -16,6 +16,9 @@ in
     "nfs"
   ];
 	boot.kernelParams = [ "i915.enable_guc=3" ];
+  boot.extraModprobeConfig = ''
+    options snd_hda_intel power_save=0
+  '';
 	hardware.enableRedistributableFirmware = true;
   networking.hostName = "Selene";
   sops.age.keyFile = "/home/Stelare/.config/sops/age/keys.txt";
