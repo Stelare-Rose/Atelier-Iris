@@ -1,19 +1,42 @@
+local FULL_WIDTH = { Table = true }
+
 function Pandoc(doc)
   local n = nil
   local v = doc.meta["columns"]
- 
+
   if v ~= nil then
-    local s = pandoc.utils.stringify(v)
-    n = tonumber(s)
+    n = tonumber(pandoc.utils.stringify(v))
   end
- 
-  if n ~= nil and n >= 2 then
-    n = math.floor(n)
-    table.insert(doc.blocks, 1, pandoc.RawBlock("latex", "\\begin{multicols}{" .. n .. "}"))
-    table.insert(doc.blocks, pandoc.RawBlock("latex", "\\end{multicols}"))
+
+  if n == nil or n < 2 then return doc end
+  n = math.floor(n)
+
+  local begin_cols = "\\begin{multicols}{" .. n .. "}"
+  local end_cols = "\\end{multicols}"
+
+  local out = pandoc.List()
+  local open = false
+
+  for _, block in ipairs(doc.blocks) do
+    if FULL_WIDTH[block.t] then
+      if open then
+        out:insert(pandoc.RawBlock("latex", end_cols))
+        open = false
+      end
+      out:insert(block)
+    else
+      if not open then
+        out:insert(pandoc.RawBlock("latex", begin_cols))
+        open = true
+      end
+      out:insert(block)
+    end
   end
- 
+
+  if open then
+    out:insert(pandoc.RawBlock("latex", end_cols))
+  end
+
+  doc.blocks = out
   return doc
 end
- 
-

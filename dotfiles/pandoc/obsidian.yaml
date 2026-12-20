@@ -13,8 +13,10 @@ filters:
   - ${.}/properties.lua
   - ${.}/codeblock-shade.lua
   - ${.}/noindent-combined.lua
+  - ${.}/split-images.lua
   - ${.}/skip-title.lua
-  - ${.}/skip-links.lua
   - ${.}/columns.lua
+  - ${.}/autoscale.lua
+  - ${.}/skip-links.lua
  
 
