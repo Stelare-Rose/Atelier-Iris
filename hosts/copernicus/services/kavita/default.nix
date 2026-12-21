@@ -10,6 +10,6 @@ let
   services.kavita = {
     enable = true;
     dataDir = "/home/shared/kavita";
-    tokenKeyFile = config.sops.secrets."kavita-token".path;
+    credentials.token_key = config.sops.secrets."kavita-token".path;
   };
 }
