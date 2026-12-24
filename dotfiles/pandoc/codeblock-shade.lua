@@ -16,6 +16,7 @@ local read_meta = {
 local apply_codeblock_style = {
   CodeBlock = function(block)
     if black_and_white then
+      block.classes = {"default"}
       return block
     end
 

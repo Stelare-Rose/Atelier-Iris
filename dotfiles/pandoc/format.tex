@@ -8,14 +8,19 @@
 \usepackage{framed}
 \usepackage[export]{adjustbox}
 
-\makeatletter
-\@ifundefined{Shaded}{}{
-  \let\oldShaded\Shaded
-  \let\endoldShaded\endShaded
-  \renewenvironment{Shaded}{\par\addvspace{0.5em}\oldShaded}{\endoldShaded\par\addvspace{0.5em}}
+\renewenvironment{Shaded}
+  {\par\addvspace{3pt}}
+  {\par\addvspace{3pt}}
+
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{
+  commandchars=\\\{\},
+  xleftmargin=6pt,
+  breaklines=true,
+  breaknonspaceingroup=true,
+  breakanywhere=true,
+  fontsize=\scriptsize,
+  listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}
 }
-\makeatother
-\setlength{\FrameSep}{6pt}
 
 \makeatletter
 \@ifundefined{Highlighting}{
@@ -73,3 +78,4 @@
   \setkeys{Gin}{max width=\linewidth, max totalheight=0.7\textheight, keepaspectratio}%
 }
 \makeatother
+

@@ -11,7 +11,7 @@ function Pandoc(doc)
   if n == nil or n < 2 then return doc end
   n = math.floor(n)
 
-  local begin_cols = "\\begin{multicols}{" .. n .. "}"
+  local begin_cols = "\\raggedcolumns\n\\begin{multicols}{" .. n .. "}"
   local end_cols = "\\end{multicols}"
 
   local out = pandoc.List()
