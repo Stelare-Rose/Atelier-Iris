@@ -1,6 +1,7 @@
-{ config, nixcfg, lib, pkgs, ... }:
+{ config, nixcfg, ctx, lib, pkgs, ... }:
 let
   cfg = config.home.whisper;
+  unstable = ctx.unstable;
 in
   {
   options.home.whisper.enable = lib.mkEnableOption "whisper server on port 29076";
@@ -13,8 +14,7 @@ in
         WantedBy = [ "default.target" ];
       };
       Service = {
-        ExecStart = "${pkgs.whisper-cpp}/bin/whisper-server --host 0.0.0.0 --port 29076 -m /var/lib/whisper-models/model.bin --convert";
-        Path = [ pkgs.whisper-cpp ];
+        ExecStart = "${unstable.llama-cpp}/bin/llama-server --host 0.0.0.0 --port 29076 -hf ggml-org/cohere-transcribe-2.0-nano-GGUF:Q8_0 -np 1";
       };
     };
 

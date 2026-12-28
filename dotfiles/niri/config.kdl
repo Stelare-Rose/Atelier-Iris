@@ -170,6 +170,8 @@ binds {
 
   Mod+Shift+M repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
   XF86PowerOff { spawn "qs" "ipc" "call" "power" "toggle"; }
+
+  Ctrl+Shift+P repeat=false { spawn "dbus-send" "--session" "--type=method_call" "--dest=com.openwhispr.App" "/com/openwhispr/App" "com.openwhispr.App.Toggle"; }
 }
 
 window-rule {

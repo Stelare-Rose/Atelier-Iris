@@ -27,6 +27,7 @@ in
           imports = [ 
             (ctx.root + /common/users/stelare.nix) 
             inputs.sops-nix.homeManagerModule
+            inputs.nix-openwhispr.homeManagerModules.default
           ] ++ cfg.extraImports;
         };
       };

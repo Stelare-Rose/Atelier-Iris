@@ -1,6 +1,7 @@
 { ctx, pkgs, ... }:
 let
   root = ctx.root;
+  inputs = ctx.inputs;
 in
   {
   imports = [
@@ -62,10 +63,16 @@ in
     };
     defaultSession = "niri";
   };
+  users.users.Stelare = {
+    extraGroups = [ "ydotool" "input" ];
+  };
   modules = {
-    user.extraImports = [ ./users/stelare.nix ];
+    user.extraImports = [ 
+      ./users/stelare.nix 
+    ];
     wireguard.secretPath = root + /secrets/selene/wireguard/wg0.conf;
   };
+  programs.ydotool.enable = true;
   users.users.Stelare.openssh.authorizedKeys.keyFiles = [
     (root + /keys/Crescent.pub)
     (root + /keys/Nocturne.pub)

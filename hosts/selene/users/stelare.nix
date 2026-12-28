@@ -9,4 +9,5 @@
   };
   home.whisper.enable = true;
   sops.age.keyFile = "/home/Stelare/.config/sops/age/keys.txt";
+  programs.openwhispr.enable = true;
 }

@@ -25,6 +25,10 @@
       url = "git+https://git.outfoxxed.me/quickshell/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-openwhispr = {
+      url = "github:jpe-nix/nix-openwhispr?ref=v1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Constellations
     horologium = {
@@ -52,6 +56,7 @@
     nixpkgs, 
     nixpkgs-unstable, 
     proton-cachy,
+    nix-openwhispr,
     home-manager, 
     sops-nix,
     horologium, 
@@ -83,7 +88,7 @@
       modules = [
         home-manager.nixosModules.default
         sops-nix.nixosModules.sops
-        inputs.proton-cachy.nixosModules.default
+        proton-cachy.nixosModules.default
         horologium.nixosModules.default
       ];
 
