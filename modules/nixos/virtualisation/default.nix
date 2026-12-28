@@ -15,6 +15,7 @@ in
           qemu.package = pkgs.qemu_kvm;
         };
         docker.enable = true;
+        podman.enable = true;
       };
       environment.systemPackages = with pkgs; [
         virt-manager
