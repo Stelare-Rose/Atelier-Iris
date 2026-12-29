@@ -52,7 +52,7 @@ in
     quacks.enable = false;
     cae.enable = false;
     StarT.enable = false;
-    sunlit.enable = false;
+    sunlit.enable = true;
     cabin.enable = true;
   };
 }
