@@ -400,11 +400,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798467177,
-        "narHash": "sha256-OHMbQTAm0sK5G/xZiTJQEMuFRWoREwn3UBr3Jn1RxuE=",
+        "lastModified": 1798731015,
+        "narHash": "sha256-bf3Z1yRldIoHXh7WoG7XicZiUSJTGLJFLO7aBbGN1CQ=",
         "ref": "refs/heads/main",
-        "rev": "31439ec2c54bd1778cfddc12972731cd03e3ef2b",
-        "revCount": 177,
+        "rev": "b0df9d9c4a9b08efcc8bef0b0af0c7281715adbf",
+        "revCount": 190,
         "type": "git",
         "url": "https://git.starrytea.cc/Constellation-Project/Horologium.git"
       },
