@@ -172,6 +172,7 @@ binds {
   XF86PowerOff { spawn "qs" "ipc" "call" "power" "toggle"; }
 
   Ctrl+Shift+P repeat=false { spawn "dbus-send" "--session" "--type=method_call" "--dest=com.openwhispr.App" "/com/openwhispr/App" "com.openwhispr.App.Toggle"; }
+  Ctrl+Shift+C repeat=false { spawn "pkill" "dotool"; }
 }
 
 window-rule {
